@@ -104,7 +104,7 @@ This project is provided under an open source-friendly license. Add a license fi
 
 ---
 
-## Lecture resource
+# Lecture resource
 
 * [Lecture Video](https://www.youtube.com/watch?v=i8zFcHHGXxI)
 
@@ -112,7 +112,7 @@ This project is provided under an open source-friendly license. Add a license fi
 
 * Main Project Repository：[Complete-Agentic-AI-Course](https://github.com/henrykohl/Complete-Agentic-AI-Course)
 
-## My notes
+# My notes
 
 * `requirements.txt`
 
@@ -190,3 +190,11 @@ This project is provided under an open source-friendly license. Add a license fi
     - 用瀏覽器開啟那一個公開網址
       - 輸入問題 "Find the capital of Nepal and tell me the weather of that"
 
+* 最後要注意一件很重要的事情，有兩個檔案，因為安全原因並沒有被存在 Github 中
+  - 實做時要建立此兩檔案 `research/.env` 與 `.env`
+  - 檔案內加入以下三個 key 與  對應值
+    <pre>
+    OPENAI_API_KEY = ""
+    TAVILY_API_KEY = ""
+    WEATHERSTACK_API_KEY = ""
+    </pre>

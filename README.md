@@ -198,3 +198,4 @@ This project is provided under an open source-friendly license. Add a license fi
     TAVILY_API_KEY = ""
     WEATHERSTACK_API_KEY = ""
     </pre>
+  - 對應值存放處 [Project API key store](https://github.com/henrykohl/Security-Storage/)

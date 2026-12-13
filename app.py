@@ -79,7 +79,7 @@ def get_weather_data(city: str) -> str:
 # ==========================================
 
 llm = ChatOpenAI(
-    model="gpt-3.5-turbo",
+    model="gpt-4o",
     temperature=0,
     api_key=OPENAI_API_KEY
 )

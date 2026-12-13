@@ -69,7 +69,7 @@ def get_weather_data(city: str) -> str:
 # ==========================================
 
 llm = ChatOpenAI(
-    model="gpt-3.5-turbo",
+    model="gpt-4o",
     temperature=0,
     api_key=OPENAI_API_KEY
 )
@@ -106,7 +106,8 @@ agent = create_react_agent(
 agent_executor = AgentExecutor(
     agent=agent,
     tools=tools,
-    verbose=True
+    verbose=True,
+    handle_parsing_errors=True,
 )
 
 # ==========================================
@@ -115,7 +116,7 @@ agent_executor = AgentExecutor(
 
 response = agent_executor.invoke({
     "input": (
-        "Find the capital of India"
+        "Find the capital of India "
         "and then find its current weather."
     )
 })

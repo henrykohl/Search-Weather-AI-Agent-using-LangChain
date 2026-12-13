@@ -147,6 +147,64 @@ This project is provided under an open source-friendly license. Add a license fi
 * 將 `app.py` 改名成 `main.py`
 
 * 重新建立 `app.py`
+  - 先複製 `main.py` 的內容
+  - 新增 streamlit 介面內容
+    ```python
+    st.set_page_config(
+        page_title="Agentic AI Assistant", # 瀏覽器分頁標籤上顯示的標題文字。
+        page_icon="🤖",                    # 分頁標籤旁邊的小圖示（Favicon）。
+        layout="centered"      # 讓網頁內容集中顯示在畫面中央（其他選項如 "wide" 寬版面）。            
+    )
+    ```
+      - 設定瀏覽器分頁與整體版面的外觀（通常必須放在整個 Streamlit 腳本的最上方）：
+    ```python
+    st.title("🤖 Agentic AI Assistant")
+    st.markdown("Search + Weather AI Agent using LangChain")
+    ```
+      - st.title(...) 用來畫出網頁的主標題
+      - st.markdown(...) 用來顯示副標題或說明文字。
+    ```python
+    user_query = st.text_input(
+        "Enter your query:",
+        placeholder="Example: ..." # 是輸入框空白時顯示的灰色提示字。
+    ) # 在畫面上畫出一個單行文字輸入框，並把使用者輸入的文字存進變數 user_query；
+
+    if st.button("Run Agent"): # 畫出一個寫著 "Run Agent" 的按鈕。
+    ```
+    - 在 Streamlit 的運作機制中，按下按鈕會觸發整份 Python 腳本從頭重新執行一次，並在這一次執行中讓 st.button(...) 回傳 True，進而執行縮排裡面的邏輯。
+    ```python
+    if user_query:
+    ```
+    - 先確認 user_query 不是空字串。
+    ```python
+      with st.spinner("Agent is thinking..."):
+    ```
+    - 因為 Agent 在背後可能會跑好幾輪工具呼叫（搜尋、查天氣、LLM 推理），需要花幾秒鐘。
+    - st.spinner 會在 with 區塊執行期間顯示一個轉圈圈的讀取動畫與提示文字，讓使用者知道系統正在運作、沒有當機。
+    ```python
+        try:
+          response = agent_executor.invoke({
+            "input": user_query
+          })
+    ```
+    - 這是前端介面與後端 AI 的橋樑！它把使用者在網頁輸入的問題包成字典 {"input": user_query}，正式交給 agent_executor 啟動前面提到的 5 步驟工作迴圈。
+    ```python
+          st.success("Response Generated") # 顯示綠色成功提示條。
+          st.markdown("## Final Response") # 用 Markdown 語法印出二級標題。
+          st.write(response["output"])     # 取出 agent_executor 整理好的最終答案，渲染在網頁上。
+    ``` 
+    - 等迴圈跑完拿到回傳字典 response 後，才執行三個步驟
+    ```python
+        except Exception as e:
+          st.error(f"Error: {str(e)}")
+    ```
+      - 如果執行過程發生 API 逾時、金鑰錯誤、網路斷線等例外狀況，except 會接住錯誤並用紅色錯誤框 st.error(...) 顯示出來，避免整個網頁直接崩潰噴出難懂的 Traceback。
+    ```python
+    else:
+      st.warning("Please enter a query")
+    ```
+      - 如果使用者什麼都沒打就按按鈕，就會跳出黃色警告框
+
 
 * (1:16:20) 執行 `streamlit run app.py`
   - 開啟瀏覽器 (https://localhost:8000)

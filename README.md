@@ -121,11 +121,18 @@ This project is provided under an open source-friendly license. Add a license fi
 * (50:50) [hwchase17/react - LangSmith - LangChain](https://smith.langchain.com/hub/hwchase17/react)
 
 * (53:52) Agent & Agent Executor(handles these three steps)
+  1. Thought
+  2. Action
+  3. Observation
+
+  <img src="Images/AgentAgentExt.jpg" width=80%>
+
   1. Sends inputs and previous messages to the agent.
   2. Gets the next action from the agent.
   3. Executes that tool with provided input
   4. Adds the tool's observation back into the history.
   5. Loops again with updated history until the agent says the Final Answer.
+  
 
 * (1:02:55) 建立 `app.py` -- 之後改名為 `main.py`
 
